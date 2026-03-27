@@ -1,0 +1,379 @@
+\documentclass{emulateapj}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{booktabs}
+
+\shorttitle{Subhalo Perturbations of Stellar Streams}
+\shortauthors{Li}
+
+\begin{document}
+
+\title{Velocity Perturbations of Cold Stellar Streams by CDM Subhalos}
+
+\author{Ting S. Li}
+
+\begin{abstract}
+We compute the velocity perturbations imparted to cold stellar streams by encounters with CDM subhalos, following the impulse approximation framework of Erkal \& Belokurov (2015).
+Using a physically motivated mass--size relation for tidally stripped NFW subhalos (Dutton \& Macci\`o 2014 concentration--mass relation with Penarrubia et al.\ tidal tracks at $f_b = 0.03$), we evaluate the velocity kick profiles, detectability, and time evolution for subhalo masses $M = 10^5$--$10^8\ M_\odot$ impacting a GD-1-like stream with intrinsic dispersion $\sigma_{v_y} = 1$ km/s.
+We find that single-impact kicks become detectable (kick$/\sigma > 0.4$) at $M \geq 10^7\ M_\odot$.
+Immediately after impact, the kicks are purely coherent---they shift the velocity track but do not increase the intrinsic dispersion.
+Over timescales of $\sim$500 Myr, phase mixing converts the coherent signal into genuine velocity heating of $\sim$30\% in the gap region, while the stream outside the gap remains unheated.
+\end{abstract}
+
+\keywords{dark matter --- Galaxy: halo --- stellar streams --- methods: numerical}
+
+% ============================================================
+\section{Introduction} \label{sec:intro}
+
+Cold stellar streams from disrupted globular clusters are among the most sensitive probes of dark matter substructure in the Milky Way halo \citep{ibata2002,johnston2002,carlberg2012}.
+A subhalo flyby imparts a velocity kick to stream stars near the point of closest approach, which subsequently evolves into a density gap through differential orbital motion \citep{erkal2015a}.
+The detectability of these perturbations depends on the subhalo mass and size, the encounter geometry, and the intrinsic velocity dispersion of the stream.
+
+In this work, we systematically compute the velocity perturbations for CDM-motivated subhalos across four decades in mass ($10^5$--$10^8\ M_\odot$), using physically grounded mass--size relations derived from NFW halo profiles with tidal stripping.
+We address three key questions:
+\begin{enumerate}
+    \item What is the amplitude of velocity kicks relative to the intrinsic stream dispersion?
+    \item Do subhalo encounters heat the stream or merely shift the velocity track?
+    \item How does the perturbation evolve over time through phase mixing?
+\end{enumerate}
+
+We adopt the impulse approximation framework of \citet{erkal2015a} throughout this work, assuming a GD-1-like cold stream with $\sigma_{v_y} = 1$ km/s at an orbital radius of 20 kpc.
+
+% ============================================================
+\section{Method} \label{sec:method}
+
+\subsection{Impulse Approximation} \label{sec:impulse}
+
+We follow the formalism of \citet{erkal2015a}, who derived the velocity kicks imparted by a subhalo flyby in the impulse approximation.
+For a subhalo of mass $M$ with a Plummer-equivalent scale radius $r_s$, impact parameter $b$, and relative velocity components $w_\perp$ (perpendicular to the stream) and $w_\parallel$ (along the stream), the along-stream velocity kick at position $y$ from the impact site is:
+
+\begin{equation} \label{eq:kick_vy}
+\Delta v_y = \frac{-2GM w_\perp^2\, y}{w\left[(b^2 + r_s^2)\,w^2 + w_\perp^2\, y^2\right]}
+\end{equation}
+
+\noindent where $w = \sqrt{w_\perp^2 + w_\parallel^2}$ is the total relative velocity.
+For a head-on encounter ($b = 0$), the peak kick amplitude is:
+
+\begin{equation} \label{eq:peak}
+|\Delta v_y|_{\rm peak} = \frac{GM\, w_\perp}{w^2\, r_s}
+\end{equation}
+
+\noindent occurring at $y = \pm r_s\, w / w_\perp$.
+The angular half-width of the kick profile on the sky is $\sim r_s / r_0$ radians, where $r_0$ is the stream orbital radius.
+
+\subsection{Stream Evolution} \label{sec:evolution}
+
+After the instantaneous kick, stream stars evolve in the host potential.
+Following \citet{erkal2015a}, the position mapping from initial angle $\psi_0$ to angle $\psi$ at time $t$ is:
+
+\begin{equation} \label{eq:psi_map}
+\psi(\psi_0, t) = \psi_0 + \frac{f(t)\,\psi_0}{\psi_0^2 + B^2}
+\end{equation}
+
+\noindent where $B^2 = (b^2 + r_s^2)\,w^2 / (r_0^2\, w_\perp^2)$ and $f(t)$ encodes the time evolution (Eq.~17 of \citealt{erkal2015a}).
+For an NFW host potential ($\gamma^2 = 2$):
+
+\begin{equation}
+f(t) = \frac{4 - \gamma^2}{\gamma^2}\frac{t}{\tau} - \frac{4}{\gamma^3}\frac{\sin(\gamma v_y t / r_0)}{v_y \tau / r_0}
+\end{equation}
+
+\noindent where $\tau = r_0^2 / (2GM)$ is the natural timescale of the perturbation.
+
+The key insight is that each star retains its permanent velocity kick $\Delta v_y(\psi_0)$, but moves to a new position $\psi(\psi_0, t)$.
+When stars from different initial positions (with different kick velocities) converge to the same location, the local velocity dispersion increases---this is phase mixing.
+
+The three phases of gap growth are characterized by:
+\begin{itemize}
+    \item \textbf{Compression} ($t < t_{\rm orbital}$): stars are pushed toward the gap center
+    \item \textbf{Expansion} ($t_{\rm orbital} < t < t_{\rm caustic}$): gap grows linearly
+    \item \textbf{Caustic} ($t > t_{\rm caustic}$): gap grows as $\sqrt{t}$, edges become sharp
+\end{itemize}
+
+\noindent where $t_{\rm orbital} = r_0 / (\gamma v_y)$ and $t_{\rm caustic} \approx 4\gamma^2 w^3 (b^2 + r_s^2) / [(4 - \gamma^2) w_\perp^2 GM]$.
+
+\subsection{CDM Subhalo Mass--Size Relation} \label{sec:masssize}
+
+We derive a physically motivated mass--size relation for tidally stripped CDM subhalos:
+
+\begin{enumerate}
+    \item \textbf{Infall mass}: $M_{\rm infall} = M_{\rm bound} / f_b$, where $f_b = 0.03$ is the bound mass fraction (97\% mass loss through tidal stripping).
+
+    \item \textbf{NFW concentration}: We use the \citet{dutton2014} relation:
+    \begin{equation}
+    \log_{10} c = 0.905 - 0.101 \log_{10}\!\left(\frac{M_{\rm infall}\, h}{10^{12}\ M_\odot}\right)
+    \end{equation}
+
+    \item \textbf{Field halo size}: $r_{\rm max} = 2.163\, r_{200} / c$, where $r_{200} = [3 M_{\rm infall} / (800\pi\rho_{\rm crit})]^{1/3}$.
+
+    \item \textbf{Tidal stripping}: Following the \citet{penarrubia2008} tidal tracks for NFW halos:
+    \begin{equation}
+    \frac{r_{\rm max}}{r_{\rm max,0}} = \frac{2^{\mu_R}\, f_b^{\eta_R}}{(1 + f_b)^{\mu_R}}
+    \end{equation}
+    with $\mu_R = 0.553$ and $\eta_R = 0.468$.
+
+    \item \textbf{Scale radius}: $r_s = r_{\rm max} / 2.163$ (NFW relation).
+\end{enumerate}
+
+Here $M_{\rm bound}$ is the present-day bound mass of the subhalo at the time of the stream encounter---this is the mass that generates the gravitational kick.
+$M_{\rm infall}$ is only used to set the original NFW structure.
+
+Figure~\ref{fig:masssize} shows the resulting mass--size relation for different stripping fractions.
+Our fiducial $f_b = 0.03$ values are consistent with those adopted in \citet{erkal2015a} at $M = 10^7$ and $10^8\ M_\odot$.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{subhalo_mass_size.png}
+\caption{CDM subhalo mass--size relation for NFW halos after tidal stripping. Left: scale radius $r_s$ vs.\ bound mass for different stripping fractions $f_b$. Stars mark the Erkal et al.\ (2016) values. Our fiducial $f_b = 0.03$ (cyan) gives $r_s = 29$, 80, 218, 592 pc for $M = 10^5$--$10^8\ M_\odot$.}
+\label{fig:masssize}
+\end{figure}
+
+% ============================================================
+\section{Fiducial Parameters} \label{sec:params}
+
+We adopt fiducial parameters motivated by the GD-1 stream and typical subhalo encounter conditions:
+
+\begin{itemize}
+    \item Stream orbital radius: $r_0 = 20$ kpc
+    \item Stream orbital velocity: $v_y = 190$ km/s
+    \item Perpendicular encounter velocity: $w_\perp = 100$ km/s
+    \item Total relative velocity: $w = \sqrt{w_\perp^2 + v_y^2} = 215$ km/s
+    \item Impact parameter: $b = 0$ (head-on)
+    \item Intrinsic stream dispersion: $\sigma_{v_y} = 1$ km/s
+    \item Host potential: NFW ($\gamma^2 = 2$)
+    \item Tidal stripping fraction: $f_b = 0.03$
+\end{itemize}
+
+The parallel component of the relative velocity is $w_\parallel = v_y = 190$ km/s, reflecting the fact that the stream orbits at $v_y$ while the subhalo is on a near-radial orbit.
+
+% ============================================================
+\section{Results} \label{sec:results}
+
+\subsection{Velocity Kick Profiles} \label{sec:kicks}
+
+Figure~\ref{fig:kicks} shows the velocity kick profiles $\Delta v_y(\phi_1)$ and $\Delta v_z(\phi_1)$ for subhalo masses $M = 10^5$--$10^8\ M_\odot$.
+The along-stream component $\Delta v_y$ has the characteristic antisymmetric S-shape from Equation~\ref{eq:kick_vy}, while the perpendicular component $\Delta v_z$ is symmetric with a dip centered on the impact site.
+
+Table~\ref{tab:kicks} summarizes the peak kick amplitudes and angular scales.
+The peak kick scales as $GM w_\perp / (w^2 r_s)$, increasing from 0.032 km/s at $M = 10^5\ M_\odot$ to 1.574 km/s at $M = 10^8\ M_\odot$.
+The angular half-width of the kick profile is set by $r_s / r_0$ and ranges from $0.08^\circ$ to $1.70^\circ$.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{velocity_kick_cdm.png}
+\caption{Velocity kick profiles for CDM subhalos at $M = 10^5$--$10^8\ M_\odot$ (top-left to bottom-right). Solid lines: $\Delta v_y$ (along stream). Dashed lines: $\Delta v_z$ (perpendicular to orbital plane). Peak amplitudes range from 0.032 to 1.574 km/s.}
+\label{fig:kicks}
+\end{figure}
+
+\begin{table}[t!]
+\centering
+\caption{Subhalo parameters and velocity kick amplitudes.}
+\label{tab:kicks}
+\begin{tabular}{ccccc}
+\toprule
+$M_{\rm bound}$ & $r_s$ & $r_s$ & $|\Delta v_y|_{\rm peak}$ & kick/$\sigma$ \\
+$[M_\odot]$ & [pc] & [deg] & [km/s] & \\
+\midrule
+$10^5$ & 29 & 0.08 & 0.032 & 0.03 \\
+$10^6$ & 80 & 0.23 & 0.116 & 0.12 \\
+$10^7$ & 218 & 0.62 & 0.428 & 0.43 \\
+$10^8$ & 592 & 1.70 & 1.574 & 1.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Single Impact on Stream Stars} \label{sec:single}
+
+Figure~\ref{fig:single} shows the effect of a single subhalo impact on 5000 stream stars with $\sigma_{v_y} = 1$ km/s.
+For $M \leq 10^6\ M_\odot$, the kick is buried in the noise (kick/$\sigma < 0.12$) and the velocity histogram is unchanged.
+At $M = 10^7\ M_\odot$ (kick/$\sigma = 0.43$), the velocity track is clearly shifted near the impact site, and the histogram shows slight broadening.
+At $M = 10^8\ M_\odot$ (kick/$\sigma = 1.57$), the perturbation dominates over the intrinsic dispersion, producing a clearly bimodal velocity distribution.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{velocity_stream_perturbed_1kms.png}
+\caption{Single subhalo impact on a GD-1-like stream ($\sigma_{v_y} = 1$ km/s). Left: $v_y$ vs.\ $\phi_1$ (gray = unperturbed, colored = perturbed, black line = analytic kick profile). Right: velocity histograms. From top to bottom: $M = 10^5$, $10^6$, $10^7$, $10^8\ M_\odot$.}
+\label{fig:single}
+\end{figure*}
+
+\subsection{Multiple Impacts} \label{sec:multi}
+
+Figure~\ref{fig:multi} shows the effect of 10 subhalo impacts at random positions along the stream.
+The total velocity perturbation is the linear superposition of individual kicks (valid in the impulse approximation).
+
+Table~\ref{tab:multi} lists the RMS velocity perturbation from 10 impacts.
+For $M = 10^7\ M_\odot$, the RMS perturbation is 0.58 km/s, producing a ratio $\sigma_{\rm obs}/\sigma_{\rm int} = 1.16$.
+For $M = 10^8\ M_\odot$, the perturbation completely dominates the stream kinematics with $\sigma_{\rm obs}/\sigma_{\rm int} = 3.65$.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{velocity_multi_perturb_1kms.png}
+\caption{10 random subhalo impacts on a GD-1-like stream. Format as in Figure~\ref{fig:single}. The black line shows the total (superposed) kick profile from all 10 impacts.}
+\label{fig:multi}
+\end{figure*}
+
+\begin{table}[t!]
+\centering
+\caption{Velocity perturbation from 10 subhalo impacts.}
+\label{tab:multi}
+\begin{tabular}{cccc}
+\toprule
+$M_{\rm bound}$ & Single peak & RMS (10 impacts) & $\sigma_{\rm obs}/\sigma_{\rm int}$ \\
+$[M_\odot]$ & [km/s] & [km/s] & \\
+\midrule
+$10^5$ & 0.032 & 0.014 & 1.00 \\
+$10^6$ & 0.116 & 0.090 & 1.00 \\
+$10^7$ & 0.428 & 0.579 & 1.16 \\
+$10^8$ & 1.574 & 3.526 & 3.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coherent Kicks vs.\ Heating} \label{sec:coherent}
+
+A critical question is whether subhalo impacts genuinely heat the stream (increase the intrinsic velocity dispersion) or merely shift the velocity track.
+To test this, we subtract a binned velocity track (2$^\circ$ bins) from the perturbed stream and measure the residual dispersion.
+
+Figure~\ref{fig:residual} shows the result.
+After track subtraction, the residual dispersion equals the intrinsic dispersion for all masses:
+
+\begin{equation}
+\sigma_{\rm residual} \approx \sigma_{\rm intrinsic} = 1\ {\rm km/s}
+\end{equation}
+
+This result holds because the velocity kick at $t = 0$ depends only on position along the stream (Equation~\ref{eq:kick_vy}), not on the star's intrinsic velocity.
+At any given position, all stars receive the same $\Delta v_y$, so the velocity distribution is shifted but not broadened.
+The apparent increase in $\sigma_{\rm obs}$ (Table~\ref{tab:multi}) arises entirely from the systematic track modulation, not from genuine heating.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{dispersion_residual.png}
+\caption{Residual velocity dispersion after subtracting the binned velocity track. Left: scatter plots of $v_y$ residuals (gray = unperturbed $v_y - 0$, colored = perturbed $v_y - v_{\rm track}(\phi_1)$). Right: velocity histograms. Both distributions have $\sigma \approx 1$ km/s, demonstrating that the kicks are coherent and do not heat the stream at $t = 0$.}
+\label{fig:residual}
+\end{figure*}
+
+\subsection{Local Velocity Dispersion} \label{sec:local}
+
+Figure~\ref{fig:local} shows the local velocity dispersion measured in a sliding window of $\pm 2^\circ$ along the stream, comparing the intrinsic (unperturbed) and observed (perturbed) dispersions after 10 impacts.
+
+For $M \leq 10^6\ M_\odot$, the local dispersion profiles are indistinguishable.
+For $M = 10^7\ M_\odot$, the perturbed dispersion shows spikes of up to $\sim$1.15 km/s near impact locations.
+For $M = 10^8\ M_\odot$, the local dispersion can reach 2--4 km/s near impact sites.
+
+These spikes arise from the velocity gradient across the sliding window---the local mean velocity changes within the window, inflating the measured dispersion.
+This is distinct from genuine heating and can in principle be removed by fitting a smooth track.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{dispersion_after_perturb.png}
+\caption{Local velocity dispersion (sliding window $\pm 2^\circ$) after 10 subhalo impacts. Gray: intrinsic (unperturbed). Colored: observed (perturbed). Dashed lines: global dispersions.}
+\label{fig:local}
+\end{figure}
+
+\subsection{Time Evolution and Phase Mixing} \label{sec:time}
+
+The coherent kick picture of Section~\ref{sec:coherent} applies only at $t = 0$.
+Over time, differential orbital motion causes stars to move to new positions according to Equation~\ref{eq:psi_map}.
+When stars from different initial positions (with different kick velocities) converge at the same final position, the local velocity dispersion genuinely increases.
+This is phase mixing.
+
+Figure~\ref{fig:evolution} shows the time evolution of a single $M = 10^7\ M_\odot$ impact.
+The key timescales are:
+\begin{itemize}
+    \item $t_{\rm orbital} = r_0 / (\gamma v_y) = 73$ Myr
+    \item $t_{\rm caustic} = 4275$ Myr
+    \item $\tau = r_0^2 / (2GM) = 4548$ Myr
+\end{itemize}
+
+Table~\ref{tab:evolution} summarizes the velocity dispersion evolution in the gap region ($|\phi_1| < 2^\circ$) and outside ($|\phi_1| > 4^\circ$).
+The gap-region dispersion increases from 1.05 km/s at $t = 0$ to 1.28 km/s at 500 Myr and 1.45 km/s at 1.5 Gyr.
+The stream outside the gap remains at the intrinsic $\sigma \approx 1$ km/s throughout.
+By 3 Gyr, the gap region is depleted of stars entirely.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{velocity_evolution.png}
+\caption{Time evolution of a stream after a single $M = 10^7\ M_\odot$ impact. Left: $v_y$ vs.\ $\phi_1$ scatter plots at $t = 0$, 50, 200, 500, 1500, 3000 Myr. Right: density $\rho/\rho_0$ at each time. The gap deepens and widens over time, while the velocity dispersion increases in the gap region through phase mixing.}
+\label{fig:evolution}
+\end{figure*}
+
+\begin{table}[t!]
+\centering
+\caption{Velocity dispersion evolution for $M = 10^7\ M_\odot$.}
+\label{tab:evolution}
+\begin{tabular}{llcc}
+\toprule
+$t$ [Myr] & Phase & $\sigma_{\rm gap}$ [km/s] & $\sigma_{\rm outside}$ [km/s] \\
+\midrule
+0 & Impact & 1.05 & 1.02 \\
+50 & Compression & 1.03 & 1.05 \\
+200 & Expansion & 1.05 & 1.04 \\
+500 & Expansion & 1.28 & 1.03 \\
+1500 & Expansion & 1.45 & 1.03 \\
+3000 & Expansion & (depleted) & 1.03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Discussion} \label{sec:discussion}
+
+\subsection{Detectability of Subhalo Perturbations}
+
+Our results show that for a GD-1-like cold stream ($\sigma_{v_y} = 1$ km/s), single subhalo encounters become kinematically detectable at $M \geq 10^7\ M_\odot$, where the peak kick amplitude reaches $\sim$43\% of the intrinsic dispersion.
+With 10 random impacts, $M = 10^7$ subhalos produce a combined RMS perturbation of 0.58 km/s, increasing the observed dispersion by 16\%.
+For $M = 10^8\ M_\odot$, the perturbation is dominant.
+
+Subhalos with $M \leq 10^6\ M_\odot$ produce kicks $< 0.12$ km/s---well below current measurement precision for individual stream stars.
+Detecting their collective effect would require either very precise velocities or statistical methods sensitive to the spatial structure of the perturbation pattern.
+
+\subsection{Coherent Kicks and Phase Mixing}
+
+An important finding is that subhalo kicks at $t = 0$ are purely coherent: they shift the velocity track without broadening the intrinsic distribution.
+If the velocity track can be measured and subtracted (e.g., through binned averaging), the residual dispersion recovers the intrinsic $\sigma$.
+
+However, this applies only immediately after impact.
+Phase mixing over $\sim$500 Myr converts the coherent signal into genuine heating, with the velocity dispersion increasing by $\sim$30\% in the gap region.
+This heating is localized---the stream outside the gap remains at the intrinsic temperature.
+
+The timescale for significant phase mixing ($\sim t_{\rm orbital} = 73$ Myr for our fiducial parameters) is short compared to the age of most streams ($\sim$several Gyr), so observed streams will generally show phase-mixed perturbations rather than coherent kicks.
+
+\subsection{Relative Velocity Dependence}
+
+The kick amplitude scales as $\Delta v \propto 1/w$ (Equation~\ref{eq:peak}).
+Halving the total relative velocity approximately doubles the peak kick, making low-velocity encounters disproportionately important.
+The encounter velocity distribution depends on the subhalo orbit distribution and the stream's location in the Galaxy.
+
+\subsection{Mass--Size Degeneracy}
+
+The peak kick scales as $GM / (w^2 r_s)$, so a lower-mass subhalo with a smaller scale radius can produce a similar peak kick to a higher-mass subhalo with a larger scale radius.
+However, the angular width of the kick profile ($\propto r_s / r_0$) differs, which can help break this degeneracy with sufficiently dense kinematic sampling along the stream.
+
+% ============================================================
+\section{Summary} \label{sec:summary}
+
+We have computed the velocity perturbations of cold stellar streams by CDM subhalo encounters using the \citet{erkal2015a} impulse approximation framework with a physically motivated mass--size relation.
+Our main conclusions are:
+
+\begin{enumerate}
+    \item \textbf{Detectability}: For a GD-1-like stream ($\sigma_{v_y} = 1$ km/s), subhalo kicks become detectable at $M \geq 10^7\ M_\odot$ (kick/$\sigma \approx 0.4$). With 10 impacts, $M = 10^7$ subhalos increase the observed dispersion by 16\%.
+
+    \item \textbf{Coherent kicks}: At $t = 0$, subhalo kicks shift the velocity track without increasing the intrinsic dispersion. After track subtraction, $\sigma_{\rm residual} = \sigma_{\rm intrinsic}$ for all masses.
+
+    \item \textbf{Phase mixing}: Over $\sim$500 Myr, differential orbital motion converts coherent kicks into genuine velocity heating of $\sim$30\% in the gap region, while the stream outside the gap remains unheated.
+
+    \item \textbf{Gap evolution}: The density gap deepens and widens over time, eventually depleting the gap region entirely on Gyr timescales.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem[Carlberg(2012)]{carlberg2012} Carlberg, R.~G. 2012, ApJ, 748, 20
+\bibitem[Dutton \& Macci\`o(2014)]{dutton2014} Dutton, A.~A., \& Macci\`o, A.~V. 2014, MNRAS, 441, 3359
+\bibitem[Erkal \& Belokurov(2015)]{erkal2015a} Erkal, D., \& Belokurov, V. 2015, MNRAS, 450, 1136
+\bibitem[Erkal et al.(2016)]{erkal2016} Erkal, D., Belokurov, V., Bovy, J., \& Sanders, J.~L. 2016, MNRAS, 463, 102
+\bibitem[Ibata et al.(2002)]{ibata2002} Ibata, R.~A., Lewis, G.~F., Irwin, M.~J., \& Quinn, T. 2002, MNRAS, 332, 915
+\bibitem[Johnston et al.(2002)]{johnston2002} Johnston, K.~V., Spergel, D.~N., \& Haydn, C. 2002, ApJ, 570, 656
+\bibitem[Pe\~narrubia et al.(2008)]{penarrubia2008} Pe\~narrubia, J., Navarro, J.~F., \& McConnachie, A.~W. 2008, ApJ, 673, 226
+\end{thebibliography}
+
+\end{document}
